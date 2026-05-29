@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-silver-50 text-silver-900 font-sans antialiased overflow-x-hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism Card styling */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .glass-dark-card {
+    background: rgba(15, 24, 41, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Custom Premium Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-silver-300 rounded-full hover:bg-silver-400;
+  }
+
+  /* Micro-animations */
+  .hover-scale {
+    @apply transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-[1.01];
+  }
+
+  /* Aviation gradient */
+  .bg-aviation-gradient {
+    background: linear-gradient(135deg, #1A2844 0%, #0F1829 100%);
+  }
+
+  .bg-accent-gradient {
+    background: linear-gradient(135deg, #4672B3 0%, #34558F 100%);
+  }
+}
+
+/* Custom Table overrides */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+tr:last-child td:first-child {
+  border-bottom-left-radius: 0.5rem;
+}
+
+tr:last-child td:last-child {
+  border-bottom-right-radius: 0.5rem;
+}
